@@ -90,7 +90,7 @@ openai_api_key = "env(OPENAI_API_KEY)"
 
 # Email testing server. Emails sent with the local dev setup are not actually sent - rather, they
 # are monitored, and you can view the emails that would have been sent from the web interface.
-[inbucket]
+[local_smtp]
 enabled = true
 # Port to use for the email testing server web interface.
 port = 54324
@@ -351,6 +351,9 @@ enabled = true
 # Source of truth for the schema. Edit these files, never Studio or the SQL editor.
 declarative_schema_path = "schemas/"
 
+[experimental.compute]
+enabled = true
+
 # The platform's blanket JWT check is equivalent to auth: 'user' on every
 # route. It would reject both /api/openapi.json (public) and the secret-key
 # cron call, so the function runs its own per-route gate via withSupabase
@@ -358,3 +361,22 @@ declarative_schema_path = "schemas/"
 # Auth moves into the function, it is not removed.
 [functions.api]
 verify_jwt = false
+
+# The web UI: a static Next.js export served by frontend/main.ts. `source`
+# points at frontend/ where it already lives. The push uploads that directory
+# as-is and runs no build, so `next build` must run first -- use
+# `deno task web:deploy`, which does both. `exclude` keeps dependencies, build
+# caches and local env files (which point at the local stack) out of the upload.
+[compute.roorooroo-web]
+runtime = "deno"
+size = "2gb"
+exposure = "public"
+source = "frontend"
+exclude = [
+  "node_modules/",
+  ".next/",
+  ".vercel/",
+  ".env*",
+  "*.tsbuildinfo",
+  ".DS_Store",
+]

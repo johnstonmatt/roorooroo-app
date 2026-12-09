@@ -5,6 +5,7 @@
     "setup-vercel": "bash scripts/setup-vercel-integration.sh",
     "frontend:build": "cd frontend && pnpm build",
     "fns:deploy": "npx supabase functions deploy",
+    "web:deploy": "bash scripts/deploy-web.sh",
     "fns:checks": "deno fmt --check && deno lint ./supabase/functions && deno check ./supabase/functions/api/index.ts && deno task fns:test",
     "fns:test": "TWILIO_ACCOUNT_SID=ACtest TWILIO_AUTH_TOKEN=test-token TWILIO_PHONE_NUMBER=+15550001111 SUPABASE_URL=http://localhost:54321 SUPABASE_PUBLISHABLE_KEY=sb_publishable_test SUPABASE_JWKS='{\"keys\":[]}' deno test --allow-net --allow-env ./supabase/functions",
     "frontend:checks": "cd frontend && pnpm lint",
@@ -47,7 +48,7 @@
   "minimumDependencyAge": 0,
   "scopes": {
     "file:///Users/m/dev/croutonian/with-openapi/dist/": {
-      "@supabase/middleware": "npm:@supabase/middleware@0.5.0",
+      "@supabase/middleware": "npm:@supabase/middleware@1.0.0",
       "@cfworker/json-schema": "npm:@cfworker/json-schema@^4.1.1",
       "openapi3-ts/oas31": "npm:openapi3-ts@4.6.1/oas31"
     }

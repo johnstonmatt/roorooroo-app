@@ -146,7 +146,7 @@ jobs:
             printf 'NOTIFICATION_FROM_EMAIL=%s\n' "$NOTIFICATION_FROM_EMAIL" >> "$env_file"
           fi
 
-          supabase secrets set --env-file "$env_file" --project-ref "$BRANCH_REF"
+          supabase secrets set --env-file "$env_file" --project-ref "$BRANCH_REF" --yes
           echo "seeded Edge Function secrets on $BRANCH_REF"
 
       - name: Post or update the preview comment
