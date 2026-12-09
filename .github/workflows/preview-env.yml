@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.121.0
 
       - name: Resolve the Supabase preview branch
         id: branch
