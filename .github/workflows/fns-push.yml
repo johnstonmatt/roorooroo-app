@@ -30,7 +30,7 @@ jobs:
         with:
           version: latest
 
-      - run: supabase secrets set CURRENT_SHA=${{ github.sha }} --project-ref $PROJECT_ID
+      - run: supabase secrets set CURRENT_SHA=${{ github.sha }} --project-ref $PROJECT_ID --yes
 
       # this is broken
-      - run: supabase functions deploy --project-ref $PROJECT_ID
+      - run: supabase functions deploy --project-ref $PROJECT_ID --yes
